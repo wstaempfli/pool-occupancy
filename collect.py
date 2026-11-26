@@ -10,7 +10,7 @@ row per pool to data/occupancy.csv. It uses only the Python standard library.
 It runs in two places, each writing its own file:
 - on the Mac, launchd runs it every 5 minutes (local.pool-occupancy.plist);
 - a copy in the GitHub repo pool-occupancy runs from GitHub Actions
-  (.github/workflows/collect.yml), so sampling goes on while the Mac sleeps.
+  (.github/workflows/sample.yml), so sampling goes on while the Mac sleeps.
 
     python3 collect.py -v       take one sample now and print it
 """

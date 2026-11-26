@@ -1,7 +1,7 @@
 # Backup for the Mac's collector: samples both pools from GitHub's servers, so
 # the data has no gaps while the Mac sleeps. On the Mac, analyze.py pulls this
 # repo and merges both files, keeping one sample per pool and 5-minute slot.
-name: collect
+name: sample
 
 on:
   schedule:
@@ -18,7 +18,7 @@ permissions:
   actions: write # switch this workflow off after STOP_AT
 
 concurrency:
-  group: collect
+  group: sample
   cancel-in-progress: false
 
 env:
@@ -39,7 +39,7 @@ jobs:
             echo "active=true" >> "$GITHUB_OUTPUT"
           else
             echo "Collection period ended ($STOP_AT): switching this workflow off."
-            gh workflow disable collect.yml --repo "$GITHUB_REPOSITORY"
+            gh workflow disable sample.yml --repo "$GITHUB_REPOSITORY"
           fi
 
       - uses: actions/checkout@v7
