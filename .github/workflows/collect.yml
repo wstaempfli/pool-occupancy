@@ -8,9 +8,9 @@ on:
     # Every 20 minutes from 06:07 to 21:47 Zurich time. Cron times are UTC;
     # Zurich is UTC+1 until 28 March 2027. In a private repo each run uses one
     # of the 2,000 free Actions minutes a month: about 1,200 in December.
-    # A public repo has no limit and could run every 5 minutes ("2-59/5").
+    # A public repo has no limit and could run every 5 minutes.
     # GitHub starts scheduled runs late when it is busy and sometimes skips one.
-    - cron: "7-59/20 5-20 * * *"
+    - cron: "7,27,47 5-20 * * *"
   workflow_dispatch: # the "Run workflow" button: take a sample now
 
 permissions:
