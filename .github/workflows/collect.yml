@@ -1,0 +1,65 @@
+# Backup for the Mac's collector: samples both pools from GitHub's servers, so
+# the data has no gaps while the Mac sleeps. On the Mac, analyze.py pulls this
+# repo and merges both files, keeping one sample per pool and 5-minute slot.
+name: collect
+
+on:
+  schedule:
+    # Every 20 minutes from 06:07 to 21:47 Zurich time. Cron times are UTC;
+    # Zurich is UTC+1 until 28 March 2027. In a private repo each run uses one
+    # of the 2,000 free Actions minutes a month: about 1,200 in December.
+    # A public repo has no limit and could run every 5 minutes ("2-59/5").
+    # GitHub starts scheduled runs late when it is busy and sometimes skips one.
+    - cron: "7-59/20 5-20 * * *"
+  workflow_dispatch: # the "Run workflow" button: take a sample now
+
+permissions:
+  contents: write # commit the samples
+  actions: write # switch this workflow off after STOP_AT
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+env:
+  STOP_AT: "2026-12-26T00:00" # Zurich time; the first run after it switches this workflow off
+  TZ: Europe/Zurich
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the collection period
+        id: period
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(date +%Y-%m-%dT%H:%M)" < "$STOP_AT" ]]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Collection period ended ($STOP_AT): switching this workflow off."
+            gh workflow disable collect.yml --repo "$GITHUB_REPOSITORY"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.period.outputs.active == 'true'
+
+      - name: Take a sample
+        if: steps.period.outputs.active == 'true'
+        # A failed sample only leaves a gap in the data; no need to email you.
+        continue-on-error: true
+        run: python3 collect.py -v
+
+      - name: Commit the sample
+        if: steps.period.outputs.active == 'true'
+        run: |
+          git add data/occupancy.csv
+          if git diff --cached --quiet; then
+            echo "No new sample to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Sample $(date '+%a %d %b %H:%M')"
+          git push --quiet || { git pull --rebase --quiet && git push --quiet; }
