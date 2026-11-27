@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Log the live visitor count of Hallenbad City and Hallenbad Bläsi (Zurich).
+"""Log the live visitor counts of Zurich's pools, mainly Hallenbad City and Bläsi.
 
 The occupancy widget on stadt-zuerich.ch reads a public WebSocket feed: you
 connect to wss://badi-public.crowdmonitor.ch:9591/api, send "all", and it
 returns a JSON list with {"uid", "name", "currentfill", "maxspace", "freespace"}
-for every pool. Each run of this script takes one sample and appends one CSV
-row per pool to data/occupancy.csv. It uses only the Python standard library.
+for every pool it covers: about 30, Zurich's indoor pools, summer pools and lake
+and river baths plus a few elsewhere in Switzerland. Each run of this script
+takes one sample and appends one CSV row for every one of them to
+data/occupancy.csv (one request returns them all anyway). It uses only the
+Python standard library.
 
 It runs in two places, each writing its own file:
 - on the Mac, launchd runs it every 5 minutes (local.pool-occupancy.plist);
@@ -34,7 +37,9 @@ try:
 except Exception:  # no tz database: use the Mac's local time zone instead
     TZ = None
 
-POOLS = ["SSD-4", "SSD-2"]  # feed uids: Hallenbad City, Hallenbad Bläsi
+# Every pool in the feed is logged. These two are what the report is mainly
+# about, so a run says so in the log when one of them is missing from the feed.
+MAIN_POOLS = {"SSD-4": "Hallenbad City", "SSD-2": "Hallenbad Bläsi"}
 # When launchd runs this (with --agent) after this time, the agent switches
 # itself off. Move the date to collect for longer. (The GitHub Actions copy
 # ignores this; the workflow has its own STOP_AT.)
@@ -183,23 +188,21 @@ def _int(value):
 def take_sample():
     feed = fetch_feed()
     ts = now().isoformat(timespec="seconds")
-    by_uid = {str(e.get("uid")): e for e in feed if isinstance(e, dict)}
-    rows = []
-    for uid in POOLS:
-        e = by_uid.get(uid)
-        if e is None:
-            log(f"warning: {uid} not in feed")
-            continue
-        rows.append({
-            "timestamp": ts,
-            "uid": uid,
-            "pool": e.get("name", ""),
-            "people": _int(e.get("currentfill")),
-            "capacity": _int(e.get("maxspace")),
-            "free": _int(e.get("freespace")),
-        })
+    rows = sorted(({
+        "timestamp": ts,
+        "uid": str(e["uid"]),
+        "pool": e.get("name", ""),
+        "people": _int(e.get("currentfill")),
+        "capacity": _int(e.get("maxspace")),
+        "free": _int(e.get("freespace")),
+    } for e in feed if isinstance(e, dict) and e.get("uid") is not None),
+        key=lambda r: r["uid"])
     if not rows:
-        raise ValueError("none of the pools were in the feed")
+        raise ValueError("the feed listed no pools")
+    have = {r["uid"] for r in rows}
+    for uid, name in MAIN_POOLS.items():
+        if uid not in have:
+            log(f"warning: {name} ({uid}) not in feed")
     return rows
 
 
@@ -243,7 +246,7 @@ def main():
     append(rows)
     if "-v" in sys.argv:
         for r in rows:
-            print(f"{r['timestamp']}  {r['pool']:<18} {r['people']:>4} / {r['capacity']} people")
+            print(f"{r['timestamp']}  {r['pool']:<34} {r['people']:>5} / {r['capacity']} people")
     return 0
 
 
