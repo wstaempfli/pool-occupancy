@@ -3,3 +3,5 @@ timestamp,uid,pool,people,capacity,free
 2026-11-26T13:07:43+01:00,SSD-2,Hallenbad Blaesi,15,70,55
 2026-11-26T18:52:50+01:00,SSD-4,Hallenbad City,133,220,87
 2026-11-26T18:52:50+01:00,SSD-2,Hallenbad Blaesi,51,70,19
+2026-11-27T01:29:58+01:00,SSD-4,Hallenbad City,1,220,219
+2026-11-27T01:29:58+01:00,SSD-2,Hallenbad Blaesi,0,70,70
