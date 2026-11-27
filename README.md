@@ -8,7 +8,8 @@ keeps sampling from GitHub Actions while the Mac sleeps.
   per pool to `data/occupancy.csv`. It is the same script as on the Mac.
 - `.github/workflows/sample.yml` runs it and commits the new rows. A job at
   cron-job.org starts it through GitHub's API every 20 minutes from 06:07 to
-  21:47 Zurich time, because GitHub never started a timed run in this repo.
+  21:47 Zurich time. GitHub's own timer started a single run in this repo's
+  first day, hours late.
   The job uses a token that can only start this repo's workflows.
 - After `STOP_AT` (26 Dec 2026) the next run switches the workflow off. The
   cron-job.org job expires at the same time.

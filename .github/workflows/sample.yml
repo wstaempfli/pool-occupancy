@@ -6,10 +6,11 @@ name: sample
 on:
   # Started from outside: a job at cron-job.org calls GitHub's API
   # (POST /repos/wstaempfli/pool-occupancy/actions/workflows/sample.yml/dispatches)
-  # every 20 minutes from 06:07 to 21:47 Zurich time. GitHub never started this
-  # repo's own schedule ("on: schedule"), so there is none: with both, a working
-  # schedule would double the runs. In a private repo each run uses one of the
-  # 2,000 free Actions minutes a month: about 1,200 in December.
+  # every 20 minutes from 06:07 to 21:47 Zurich time. GitHub's own timer
+  # ("on: schedule") started a single run in this repo's first day, hours late,
+  # so there is none here: one that did work would double the runs. In a private
+  # repo each run uses one of the 2,000 free Actions minutes a month: about
+  # 1,200 in December.
   workflow_dispatch: # also the "Run workflow" button: take a sample now
 
 permissions:
