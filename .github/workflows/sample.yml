@@ -1,6 +1,7 @@
-# Backup for the Mac's collector: samples both pools from GitHub's servers, so
-# the data has no gaps while the Mac sleeps. On the Mac, analyze.py pulls this
-# repo and merges both files, keeping one sample per pool and 5-minute slot.
+# Backup for the Mac's collector: samples every pool in the city's feed from
+# GitHub's servers, so the data has no gaps while the Mac sleeps. On the Mac,
+# analyze.py pulls this repo and merges both files, keeping one sample per pool
+# and 5-minute slot.
 name: sample
 
 on:

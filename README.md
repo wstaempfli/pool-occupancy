@@ -1,11 +1,12 @@
 # pool-occupancy
 
-Backup collector for the live visitor counts of Hallenbad City and Hallenbad
-Bläsi in Zurich. The main collector runs on a Mac every 5 minutes; this repo
-keeps sampling from GitHub Actions while the Mac sleeps.
+Backup collector for the live visitor counts of Zurich's pools, mainly
+Hallenbad City and Hallenbad Bläsi. The main collector runs on a Mac every 5
+minutes; this repo keeps sampling from GitHub Actions while the Mac sleeps.
 
 - `collect.py` takes one sample of the city's live counter and appends one row
-  per pool to `data/occupancy.csv`. It is the same script as on the Mac.
+  for every place it reports (33 of them; before 27 Nov 2026 only City and
+  Bläsi) to `data/occupancy.csv`. It is the same script as on the Mac.
 - `.github/workflows/sample.yml` runs it and commits the new rows. A job at
   cron-job.org starts it through GitHub's API every 20 minutes from 06:07 to
   21:47 Zurich time. GitHub's own timer started a single run in this repo's
