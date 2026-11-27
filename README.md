@@ -6,16 +6,21 @@ keeps sampling from GitHub Actions while the Mac sleeps.
 
 - `collect.py` takes one sample of the city's live counter and appends one row
   per pool to `data/occupancy.csv`. It is the same script as on the Mac.
-- `.github/workflows/sample.yml` runs it about every 20 minutes between 06:00
-  and 22:00 Zurich time and commits the new rows. After `STOP_AT`
-  (26 Dec 2026), its next run switches the workflow off.
+- `.github/workflows/sample.yml` runs it and commits the new rows. A job at
+  cron-job.org starts it through GitHub's API every 20 minutes from 06:07 to
+  21:47 Zurich time, because GitHub never started a timed run in this repo.
+  The job uses a token that can only start this repo's workflows.
+- After `STOP_AT` (26 Dec 2026) the next run switches the workflow off. The
+  cron-job.org job expires at the same time.
 - On the Mac, `analyze.py` pulls this repo and merges both data files.
 
 A failed sample just leaves a gap. The run still passes, so GitHub doesn't
 email you about it; the "Take a sample" step's log shows what went wrong.
 
-Stop early: Actions → sample → ⋯ → Disable workflow, or
-`gh workflow disable sample.yml -R wstaempfli/pool-occupancy`.
+Stop early: pause the job at cron-job.org, or Actions → sample → ⋯ → Disable
+workflow, or `gh workflow disable sample.yml -R wstaempfli/pool-occupancy`.
 
-Collect for longer: move `STOP_AT` in the workflow. If the workflow already
-switched itself off, turn it back on (Actions → sample → Enable workflow).
+Collect for longer: move `STOP_AT` in the workflow and the job's expiry date at
+cron-job.org. The token expires 31 days after it was made, so make a new one
+and paste it into the job. If the workflow already switched itself off, turn it
+back on (Actions → sample → Enable workflow).

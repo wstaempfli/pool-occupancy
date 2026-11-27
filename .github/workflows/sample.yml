@@ -4,14 +4,13 @@
 name: sample
 
 on:
-  schedule:
-    # Every 20 minutes from 06:07 to 21:47 Zurich time. Cron times are UTC;
-    # Zurich is UTC+1 until 28 March 2027. In a private repo each run uses one
-    # of the 2,000 free Actions minutes a month: about 1,200 in December.
-    # A public repo has no limit and could run every 5 minutes.
-    # GitHub starts scheduled runs late when it is busy and sometimes skips one.
-    - cron: "7,27,47 5-20 * * *"
-  workflow_dispatch: # the "Run workflow" button: take a sample now
+  # Started from outside: a job at cron-job.org calls GitHub's API
+  # (POST /repos/wstaempfli/pool-occupancy/actions/workflows/sample.yml/dispatches)
+  # every 20 minutes from 06:07 to 21:47 Zurich time. GitHub never started this
+  # repo's own schedule ("on: schedule"), so there is none: with both, a working
+  # schedule would double the runs. In a private repo each run uses one of the
+  # 2,000 free Actions minutes a month: about 1,200 in December.
+  workflow_dispatch: # also the "Run workflow" button: take a sample now
 
 permissions:
   contents: write # commit the samples
