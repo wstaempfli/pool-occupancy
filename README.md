@@ -58,8 +58,8 @@ minutes; this repo keeps sampling from GitHub Actions while the Mac sleeps.
   for every place it reports (33 of them; before 27 Nov 2026 only City and
   Bläsi) to `data/occupancy.csv`. It is the same script as on the Mac.
 - `.github/workflows/sample.yml` runs it and commits the new rows. A job at
-  cron-job.org starts it through GitHub's API every 20 minutes from 06:07 to
-  21:47 Zurich time. GitHub's own timer started a single run in this repo's
+  cron-job.org starts it through GitHub's API every 20 minutes, aligned to the
+  clock (:00, :20, :40), from 06:00 to 21:40 Zurich time. GitHub's own timer started a single run in this repo's
   first day, hours late.
   The job uses a token that can only start this repo's workflows.
 - After `STOP_AT` (26 Dec 2026) the next run switches the workflow off. The
