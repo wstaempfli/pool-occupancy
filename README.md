@@ -8,7 +8,7 @@
 
 ### Hallenbad City
 
-**Average day**, then the **average for each weekday** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in). All eight cards share the same axes, so they read against each other.
+**Average day**, then the **average for each weekday** — mean occupancy by hour, with a ±1 s.d. band for how much days *of that kind* differ and a bottom strip showing how many days back each hour. Weekday bands fill in once there are ≥2 of that weekday.
 
 ![Hallenbad City — average day](charts/city_average.svg)
 
@@ -28,7 +28,7 @@
 
 ### Hallenbad Bläsi
 
-**Average day**, then the **average for each weekday** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in). All eight cards share the same axes, so they read against each other.
+**Average day**, then the **average for each weekday** — mean occupancy by hour, with a ±1 s.d. band for how much days *of that kind* differ and a bottom strip showing how many days back each hour. Weekday bands fill in once there are ≥2 of that weekday.
 
 ![Hallenbad Bläsi — average day](charts/blaesi_average.svg)
 
