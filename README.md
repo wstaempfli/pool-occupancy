@@ -4,7 +4,7 @@
 
 ## Occupancy charts
 
-Auto-generated from `data/occupancy.csv` by `plots.py`, which runs on every sample — so these refresh whenever new data lands. Times are Europe/Zürich; occupancy is the headcount as a % of each pool's capacity (a soft cap, so a reading can top 100%).
+**Data:** sampled 26 Nov – 2 Dec 2026 · latest reading 2 Dec 2026, 17:07 (Europe/Zürich).
 
 ### Hallenbad City
 

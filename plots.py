@@ -53,6 +53,18 @@ def fnum(x):
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
 
+def daterange(a, b):
+    """'25 Nov – 2 Dec 2026', collapsing a shared month/year on the left end."""
+    if a.date() == b.date():
+        return f"{a.day} {a:%b %Y}"
+    left = f"{a.day}"
+    if (a.month, a.year) != (b.month, b.year):
+        left += f" {a:%b}"
+    if a.year != b.year:
+        left += f" {a:%Y}"
+    return f"{left} – {b.day} {b:%b %Y}"
+
+
 # --------------------------------------------------------------------- data
 
 def load():
@@ -236,11 +248,15 @@ def main():
             f"hours aren't averaged in). All eight cards share the same axes, so "
             f"they read against each other.\n\n" + "\n\n".join(imgs) + "\n")
 
-    section = (f"{MARK_A}\n\n## Occupancy charts\n\n"
-               f"Auto-generated from `data/occupancy.csv` by `plots.py`, which runs "
-               f"on every sample — so these refresh whenever new data lands. Times "
-               f"are Europe/Zürich; occupancy is the headcount as a % of each pool's "
-               f"capacity (a soft cap, so a reading can top 100%).\n\n"
+    # data freshness line, straight from the timestamps (stays deterministic)
+    stamps = [r["dt"] for r in rows if r["uid"] in {u for _, u, _, _ in POOLS}]
+    if stamps:
+        tmin, tmax = min(stamps), max(stamps)
+        intro = (f"**Data:** sampled {daterange(tmin, tmax)} · latest reading "
+                 f"{tmax.day} {tmax:%b %Y}, {tmax:%H:%M} (Europe/Zürich).\n\n")
+    else:
+        intro = ""
+    section = (f"{MARK_A}\n\n## Occupancy charts\n\n" + intro
                + "\n".join(blocks) + f"\n{MARK_B}")
     # splice idempotently into README
     text_md = README.read_text(encoding="utf-8") if README.exists() else "# pool-occupancy\n"
