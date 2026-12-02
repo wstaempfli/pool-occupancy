@@ -62,8 +62,6 @@ minutes; this repo keeps sampling from GitHub Actions while the Mac sleeps.
   clock (:00, :20, :40), from 06:00 to 21:40 Zurich time. GitHub's own timer started a single run in this repo's
   first day, hours late.
   The job uses a token that can only start this repo's workflows.
-- After `STOP_AT` (26 Dec 2026) the next run switches the workflow off. The
-  cron-job.org job expires at the same time.
 - On the Mac, `analyze.py` pulls this repo and merges both data files.
 
 A failed sample just leaves a gap. The run still passes, so GitHub doesn't
@@ -72,7 +70,8 @@ email you about it; the "Take a sample" step's log shows what went wrong.
 Stop early: pause the job at cron-job.org, or Actions → sample → ⋯ → Disable
 workflow, or `gh workflow disable sample.yml -R wstaempfli/pool-occupancy`.
 
-Collect for longer: move `STOP_AT` in the workflow and the job's expiry date at
-cron-job.org. The token expires 31 days after it was made, so make a new one
-and paste it into the job. If the workflow already switched itself off, turn it
-back on (Actions → sample → Enable workflow).
+Runs indefinitely: the workflow has no stop date. The one thing that can still
+halt it is the cron-job.org token — for open-ended collection make it a
+fine-grained token scoped to this repo with no (or a long) expiry; a default
+token dies 31 days after it was made, and you must paste a fresh one into the
+cron-job.org job to resume.

@@ -8,23 +8,20 @@ on:
   # Started from outside: a job at cron-job.org calls GitHub's API
   # (POST /repos/wstaempfli/pool-occupancy/actions/workflows/sample.yml/dispatches)
   # every 20 minutes, aligned to the clock (:00/:20/:40), from 06:00 to
-  # 21:40 Zurich time. GitHub's own timer
-  # ("on: schedule") started a single run in this repo's first day, hours late,
-  # so there is none here: one that did work would double the runs. In a private
-  # repo each run uses one of the 2,000 free Actions minutes a month: about
-  # 1,200 in December.
+  # 21:40 Zurich time, indefinitely. GitHub's own timer ("on: schedule")
+  # started a single run in this repo's first day, hours late, so there is
+  # none here: one that did work would double the runs. In a private repo each
+  # run uses one of the 2,000 free Actions minutes a month (~1,200/month here).
   workflow_dispatch: # also the "Run workflow" button: take a sample now
 
 permissions:
   contents: write # commit the samples
-  actions: write # switch this workflow off after STOP_AT
 
 concurrency:
   group: sample
   cancel-in-progress: false
 
 env:
-  STOP_AT: "2026-12-26T00:00" # Zurich time; the first run after it switches this workflow off
   TZ: Europe/Zurich
 
 jobs:
@@ -32,35 +29,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check the collection period
-        id: period
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ "$(date +%Y-%m-%dT%H:%M)" < "$STOP_AT" ]]; then
-            echo "active=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Collection period ended ($STOP_AT): switching this workflow off."
-            gh workflow disable sample.yml --repo "$GITHUB_REPOSITORY"
-          fi
-
       - uses: actions/checkout@v7
-        if: steps.period.outputs.active == 'true'
 
       - name: Take a sample
-        if: steps.period.outputs.active == 'true'
         # A failed sample only leaves a gap in the data; no need to email you.
         continue-on-error: true
         run: python3 collect.py -v
 
       - name: Render the README charts
-        if: steps.period.outputs.active == 'true'
         # A failed render just leaves the charts stale; never block the sample.
         continue-on-error: true
         run: python3 plots.py
 
       - name: Commit the sample
-        if: steps.period.outputs.active == 'true'
         run: |
           git add data/occupancy.csv charts README.md
           if git diff --cached --quiet; then
