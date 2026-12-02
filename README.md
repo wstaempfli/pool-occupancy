@@ -35,22 +35,42 @@ Auto-generated from `data/occupancy.csv` by `plots.py`, which runs on every samp
 
 ### Hallenbad City
 
-**Average day** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in).
+**Average day**, then the **average for each weekday** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in). All eight cards share the same axes, so they read against each other.
 
-![Hallenbad City average day](charts/city_average.svg)
+![Hallenbad City — average day](charts/city_average.svg)
 
-**Each day** — one panel per day, laid out Mon–Sun, to inspect a single day.
+![Hallenbad City — average Monday](charts/city_mon.svg)
 
-![Hallenbad City each day](charts/city_days.svg)
+![Hallenbad City — average Tuesday](charts/city_tue.svg)
+
+![Hallenbad City — average Wednesday](charts/city_wed.svg)
+
+![Hallenbad City — average Thursday](charts/city_thu.svg)
+
+![Hallenbad City — average Friday](charts/city_fri.svg)
+
+![Hallenbad City — average Saturday](charts/city_sat.svg)
+
+![Hallenbad City — average Sunday](charts/city_sun.svg)
 
 ### Hallenbad Bläsi
 
-**Average day** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in).
+**Average day**, then the **average for each weekday** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in). All eight cards share the same axes, so they read against each other.
 
-![Hallenbad Bläsi average day](charts/blaesi_average.svg)
+![Hallenbad Bläsi — average day](charts/blaesi_average.svg)
 
-**Each day** — one panel per day, laid out Mon–Sun, to inspect a single day.
+![Hallenbad Bläsi — average Monday](charts/blaesi_mon.svg)
 
-![Hallenbad Bläsi each day](charts/blaesi_days.svg)
+![Hallenbad Bläsi — average Tuesday](charts/blaesi_tue.svg)
+
+![Hallenbad Bläsi — average Wednesday](charts/blaesi_wed.svg)
+
+![Hallenbad Bläsi — average Thursday](charts/blaesi_thu.svg)
+
+![Hallenbad Bläsi — average Friday](charts/blaesi_fri.svg)
+
+![Hallenbad Bläsi — average Saturday](charts/blaesi_sat.svg)
+
+![Hallenbad Bläsi — average Sunday](charts/blaesi_sun.svg)
 
 <!-- charts:end -->
