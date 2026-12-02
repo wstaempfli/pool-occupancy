@@ -52,10 +52,16 @@ jobs:
         continue-on-error: true
         run: python3 collect.py -v
 
+      - name: Render the README charts
+        if: steps.period.outputs.active == 'true'
+        # A failed render just leaves the charts stale; never block the sample.
+        continue-on-error: true
+        run: python3 plots.py
+
       - name: Commit the sample
         if: steps.period.outputs.active == 'true'
         run: |
-          git add data/occupancy.csv
+          git add data/occupancy.csv charts README.md
           if git diff --cached --quiet; then
             echo "No new sample to commit."
             exit 0

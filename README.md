@@ -26,3 +26,31 @@ Collect for longer: move `STOP_AT` in the workflow and the job's expiry date at
 cron-job.org. The token expires 31 days after it was made, so make a new one
 and paste it into the job. If the workflow already switched itself off, turn it
 back on (Actions → sample → Enable workflow).
+
+<!-- charts:start -->
+
+## Occupancy charts
+
+Auto-generated from `data/occupancy.csv` by `plots.py`, which runs on every sample — so these refresh whenever new data lands. Times are Europe/Zürich; occupancy is the headcount as a % of each pool's capacity (a soft cap, so a reading can top 100%).
+
+### Hallenbad City
+
+**Average day** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in).
+
+![Hallenbad City average day](charts/city_average.svg)
+
+**Each day** — one panel per day, laid out Mon–Sun, to inspect a single day.
+
+![Hallenbad City each day](charts/city_days.svg)
+
+### Hallenbad Bläsi
+
+**Average day** — mean occupancy by hour with a ±1 s.d. band (open hours only, so closed hours aren't averaged in).
+
+![Hallenbad Bläsi average day](charts/blaesi_average.svg)
+
+**Each day** — one panel per day, laid out Mon–Sun, to inspect a single day.
+
+![Hallenbad Bläsi each day](charts/blaesi_days.svg)
+
+<!-- charts:end -->
