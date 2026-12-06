@@ -4,7 +4,7 @@
 
 ## Occupancy charts
 
-**Data:** sampled 26 Nov – 6 Dec 2026 · latest reading 6 Dec 2026, 18:40 (Europe/Zürich).
+**Data:** sampled 26 Nov – 6 Dec 2026 · latest reading 6 Dec 2026, 19:00 (Europe/Zürich).
 
 ### Hallenbad City
 
